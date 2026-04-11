@@ -1,0 +1,5 @@
+{
+  "buildCommand": "prisma generate && next build",
+  "framework": "nextjs",
+  "regions": ["syd1", "lhr1", "iad1"]
+}

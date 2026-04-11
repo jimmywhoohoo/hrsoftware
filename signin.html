@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — PeopleOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:       #22c55e;
+      --primary-dark:  #16a34a;
+      --primary-light: #dcfce7;
+      --primary-dim:   rgba(34,197,94,0.1);
+      --bg:            #ffffff;
+      --bg-subtle:     #f8fafc;
+      --bg-muted:      #f1f5f9;
+      --border:        #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary:  #0f172a;
+      --text-secondary:#475569;
+      --text-muted:    #94a3b8;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md:     0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg:     0 20px 40px rgba(0,0,0,0.10);
+      --radius:        12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; }
+    body {
+      min-height: 100%;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── MINIMAL TOP BAR ─── */
+    .topbar {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      display: flex; align-items: center; padding: 0 32px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #fff; letter-spacing: -0.5px;
+    }
+    .logo-name {
+      font-family: 'Manrope', sans-serif; font-size: 16px;
+      font-weight: 800; color: var(--text-primary); letter-spacing: -0.4px;
+    }
+
+    /* ─── MAIN LAYOUT ─── */
+    .page-body {
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 64px 24px 80px;
+    }
+
+    /* ─── CARD ─── */
+    .signin-card {
+      width: 100%; max-width: 420px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ─── CARD LOGO ─── */
+    .card-logo {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      margin-bottom: 24px;
+    }
+    .card-logo-mark {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; color: #fff; letter-spacing: -0.5px;
+    }
+    .card-logo-name {
+      font-family: 'Manrope', sans-serif; font-size: 17px;
+      font-weight: 800; color: var(--text-primary); letter-spacing: -0.4px;
+    }
+
+    /* ─── HEADING ─── */
+    .card-heading {
+      font-family: 'Manrope', sans-serif;
+      font-size: 24px; font-weight: 700;
+      color: var(--text-primary); text-align: center;
+      margin-bottom: 6px; letter-spacing: -0.02em;
+    }
+    .card-sub {
+      font-size: 14px; color: var(--text-muted);
+      text-align: center; margin-bottom: 24px;
+    }
+
+    /* ─── CARD DIVIDER ─── */
+    .card-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 24px; }
+
+    /* ─── GOOGLE BUTTON ─── */
+    .btn-google {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 11px 16px;
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 14px; font-weight: 600;
+      color: var(--text-primary); text-decoration: none;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-google:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .google-icon { flex-shrink: 0; }
+
+    /* ─── OR DIVIDER ─── */
+    .or-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px 0;
+    }
+    .or-line { flex: 1; height: 1px; background: var(--border); }
+    .or-text { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    /* ─── FORM FIELDS ─── */
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field-label-row {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    label {
+      font-size: 13px; font-weight: 600; color: var(--text-primary);
+    }
+    .forgot-link {
+      font-size: 13px; color: var(--primary); text-decoration: none;
+      font-weight: 500; transition: color 0.15s;
+    }
+    .forgot-link:hover { color: var(--primary-dark); }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder { color: var(--text-muted); }
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.1);
+    }
+
+    /* ─── SIGN IN BUTTON ─── */
+    .btn-signin {
+      display: block; width: 100%;
+      padding: 13px; margin-top: 4px;
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 8px;
+      font-size: 15px; font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      text-align: center; text-decoration: none;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .btn-signin:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(34,197,94,0.35);
+    }
+
+    /* ─── FOOTER LINKS ─── */
+    .no-account {
+      margin-top: 20px; text-align: center;
+      font-size: 13.5px; color: var(--text-secondary);
+    }
+    .no-account a {
+      color: var(--primary); font-weight: 600; text-decoration: none;
+      transition: color 0.15s;
+    }
+    .no-account a:hover { color: var(--primary-dark); }
+
+    .back-link {
+      display: block; text-align: center; margin-top: 24px;
+      font-size: 13px; color: var(--text-muted); text-decoration: none;
+      transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+
+  <!-- MINIMAL TOP BAR -->
+  <header class="topbar">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">HR</div>
+      <span class="logo-name">PeopleOS</span>
+    </a>
+  </header>
+
+  <!-- MAIN -->
+  <main class="page-body">
+    <div class="signin-card">
+
+      <!-- Card logo -->
+      <div class="card-logo">
+        <div class="card-logo-mark">HR</div>
+        <span class="card-logo-name">PeopleOS</span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="card-heading">Welcome back</h1>
+      <p class="card-sub">🔒 Sign in to your PeopleOS account</p>
+
+      <!-- Divider -->
+      <hr class="card-divider">
+
+      <!-- Google SSO -->
+      <a href="/api/auth/google" class="btn-google">
+        <svg class="google-icon" width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+          <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+          <path d="M3.964 10.707A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.039l3.007-2.332z" fill="#FBBC05"/>
+          <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" fill="#EA4335"/>
+        </svg>
+        Continue with Google
+      </a>
+
+      <!-- OR divider -->
+      <div class="or-divider">
+        <div class="or-line"></div>
+        <span class="or-text">or</span>
+        <div class="or-line"></div>
+      </div>
+
+      <!-- Email / password form -->
+      <form action="/sign-in" method="POST" novalidate>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+        </div>
+        <div class="form-group" style="margin-bottom:20px;">
+          <div class="field-label-row">
+            <label for="password">Password</label>
+            <a href="/forgot-password" class="forgot-link">Forgot password?</a>
+          </div>
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn-signin">Sign In →</button>
+      </form>
+
+      <!-- No account -->
+      <p class="no-account">Don't have an account? <a href="/sign-up">Start your free 14-day trial</a></p>
+
+      <!-- Back link -->
+      <a href="index.html" class="back-link">← Back to PeopleOS.com</a>
+
+    </div>
+  </main>
+
+</body>
+</html>

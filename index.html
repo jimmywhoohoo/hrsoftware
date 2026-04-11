@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeopleOS — HR Platform for Modern Teams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:      #22c55e;
+      --primary-dark: #16a34a;
+      --primary-light:#dcfce7;
+      --primary-dim:  rgba(34,197,94,0.1);
+      --bg:           #ffffff;
+      --bg-subtle:    #f8fafc;
+      --bg-muted:     #f1f5f9;
+      --border:       #e2e8f0;
+      --border-strong:#cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary:#475569;
+      --text-muted:   #94a3b8;
+      --text-light:   #cbd5e1;
+      --shadow-sm:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:    0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg:    0 20px 40px rgba(0,0,0,0.10), 0 8px 16px rgba(0,0,0,0.06);
+      --radius:       12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #fff; letter-spacing: -0.5px;
+    }
+    .logo-name { font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.4px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+    /* ─── BUTTONS ─── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.18s; white-space: nowrap; }
+    .btn-outline { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(34,197,94,0.35); }
+    .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 10px; }
+    .btn-xl { padding: 15px 34px; font-size: 16px; border-radius: 11px; font-weight: 700; }
+
+    /* ─── HERO ─── */
+    .hero {
+      max-width: 1200px; margin: 0 auto;
+      padding: 96px 48px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--primary-dim); border: 1px solid rgba(34,197,94,0.2);
+      padding: 5px 12px 5px 8px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .badge-text { font-size: 12px; font-weight: 600; color: var(--primary-dark); }
+    .hero-headline {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(38px, 4.5vw, 56px);
+      font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--text-primary); margin-bottom: 20px;
+    }
+    .hero-headline .green { color: var(--primary); }
+    .hero-sub { font-size: 17px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 36px; max-width: 460px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .hero-trust { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
+    .trust-sep { color: var(--border-strong); }
+
+    /* Hero visual */
+    .hero-visual {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .hv-topbar { background: #fff; border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; gap: 8px; }
+    .hv-dots { display: flex; gap: 5px; }
+    .hv-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .hv-title { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-left: 8px; }
+    .hv-body { padding: 16px; }
+    .hv-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 8px; margin-bottom: 4px;
+      transition: background 0.15s;
+    }
+    .hv-row:hover { background: var(--bg-muted); }
+    .hv-left { display: flex; align-items: center; gap: 10px; }
+    .hv-av { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .hv-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .hv-role { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .hv-badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+    .hv-badge.active { background: #dcfce7; color: #15803d; }
+    .hv-badge.leave  { background: #fef3c7; color: #92400e; }
+
+    /* ─── SECTION WRAP ─── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 48px; }
+    .section-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 12px; }
+    .section-title { font-family: 'Manrope', sans-serif; font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 12px; }
+    .section-sub { font-size: 16px; color: var(--text-secondary); line-height: 1.7; max-width: 520px; margin-bottom: 56px; }
+
+    /* ─── FEATURES GRID ─── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .feat-card {
+      background: #fff; padding: 28px 24px;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .feat-card:hover { background: var(--bg-subtle); }
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px;
+    }
+    .feat-name { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 7px; line-height: 1.3; }
+    .feat-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* Icon colors */
+    .ic-green  { background: #dcfce7; }
+    .ic-blue   { background: #dbeafe; }
+    .ic-purple { background: #ede9fe; }
+    .ic-amber  { background: #fef3c7; }
+    .ic-rose   { background: #ffe4e6; }
+    .ic-teal   { background: #ccfbf1; }
+    .ic-indigo { background: #e0e7ff; }
+    .ic-orange { background: #ffedd5; }
+    .ic-sky    { background: #e0f2fe; }
+    .ic-pink   { background: #fce7f3; }
+    .ic-lime   { background: #ecfccb; }
+    .ic-red    { background: #fee2e2; }
+
+    /* ─── DIVIDER ─── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ─── PRICING ─── */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .price-card {
+      border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 32px; background: #fff; position: relative;
+      display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.08);
+    }
+    .featured-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 3px 14px; border-radius: 100px;
+      white-space: nowrap;
+    }
+    .price-plan { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 6px; }
+    .price-tagline { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5; }
+    .price-amount { display: flex; align-items: flex-end; gap: 4px; margin-bottom: 4px; }
+    .price-dollar { font-family: 'Manrope', sans-serif; font-size: 44px; font-weight: 800; color: var(--text-primary); line-height: 1; letter-spacing: -0.03em; }
+    .price-period { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; padding-bottom: 2px; }
+    .price-trial { font-size: 12px; color: var(--primary-dark); font-weight: 600; margin-bottom: 24px; }
+    .price-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .price-features { list-style: none; flex: 1; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .price-features li { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--text-secondary); }
+    .pf-check { width: 16px; height: 16px; border-radius: 50%; background: var(--primary-dim); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .pf-check svg { width: 9px; height: 9px; stroke: var(--primary); }
+    .pf-inherit { color: var(--text-muted); font-style: italic; font-size: 13px; }
+    .price-cta { margin-top: auto; }
+
+    /* ─── VOICE PRICING ─── */
+    .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    /* ─── AGENTS ─── */
+    .agents-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .agent-card {
+      border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 24px; background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .agent-card:hover { border-color: var(--primary); box-shadow: 0 4px 20px rgba(34,197,94,0.1); }
+    .agent-emoji { font-size: 28px; margin-bottom: 14px; display: block; }
+    .agent-name { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+    .agent-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 18px; }
+    .agent-stats { display: flex; gap: 16px; margin-bottom: 18px; }
+    .as { text-align: center; }
+    .as-num { font-size: 18px; font-weight: 800; color: var(--text-primary); font-family: 'Manrope', sans-serif; letter-spacing: -0.03em; }
+    .as-lbl { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px; }
+    .agent-btn { width: 100%; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 700; border: 1.5px solid var(--primary); color: var(--primary); background: transparent; cursor: pointer; transition: all 0.15s; }
+    .agent-btn:hover { background: var(--primary); color: #fff; }
+
+    /* ─── CTA BAND ─── */
+    .cta-band {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 80px 48px; text-align: center;
+    }
+    .cta-band h2 { font-family: 'Manrope', sans-serif; font-size: clamp(30px, 4vw, 48px); font-weight: 800; color: #fff; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .cta-band h2 span { color: var(--primary); }
+    .cta-band p { font-size: 16px; color: #94a3b8; margin-bottom: 36px; }
+    .cta-trust { font-size: 13px; color: #64748b; margin-top: 20px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 48px;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text-secondary); }
+    .footer-copy { font-size: 13px; color: var(--text-muted); }
+
+    /* ─── SECTION DIVIDER ─── */
+    .section-bg { background: var(--bg-subtle); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid, .voice-grid, .agents-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 60px 20px 40px; gap: 40px; }
+      .section-wrap { padding: 60px 20px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .cta-band { padding: 60px 20px; }
+      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo">
+    <div class="logo-mark">HR</div>
+    <span class="logo-name">PeopleOS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="nonprofits.html">Nonprofits</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="signin.html" class="btn btn-outline">Sign In</a>
+    <a href="/sign-up" class="btn btn-primary">Start Free Trial</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      <span class="badge-text">Now in public beta · Free for teams under 10</span>
+    </div>
+    <h1 class="hero-headline">
+      HR built for the way<br>
+      <span class="green">modern teams</span> work.
+    </h1>
+    <p class="hero-sub">
+      PeopleOS gives growing businesses everything they need to manage people — directory, leave, time tracking, and more — in one clean platform.
+    </p>
+    <div class="hero-actions">
+      <a href="/sign-up" class="btn btn-primary btn-xl">Start Free Trial &rarr;</a>
+      <a href="/dashboard" class="btn btn-outline btn-lg">View dashboard</a>
+    </div>
+    <div class="hero-trust">
+      <span>14-day free trial</span>
+      <span class="trust-sep">·</span>
+      <span>No credit card required</span>
+      <span class="trust-sep">·</span>
+      <span>Cancel anytime</span>
+    </div>
+  </div>
+
+  <!-- Hero visual -->
+  <div class="hero-visual">
+    <div class="hv-topbar">
+      <div class="hv-dots">
+        <div class="hv-dot" style="background:#ff5f56"></div>
+        <div class="hv-dot" style="background:#ffbd2e"></div>
+        <div class="hv-dot" style="background:#27c93f"></div>
+      </div>
+      <span class="hv-title">People Directory — 24 employees</span>
+    </div>
+    <div class="hv-body">
+      <div class="hv-row">
+        <div class="hv-left">
+          <div class="hv-av" style="background:#22c55e">SC</div>
+          <div><div class="hv-name">Sarah Chen</div><div class="hv-role">Engineering Lead · Product</div></div>
+        </div>
+        <span class="hv-badge active">Active</span>
+      </div>
+      <div class="hv-row">
+        <div class="hv-left">
+          <div class="hv-av" style="background:#3b82f6">JO</div>
+          <div><div class="hv-name">James Okafor</div><div class="hv-role">Product Manager · Product</div></div>
+        </div>
+        <span class="hv-badge active">Active</span>
+      </div>
+      <div class="hv-row">
+        <div class="hv-left">
+          <div class="hv-av" style="background:#ec4899">PN</div>
+          <div><div class="hv-name">Priya Nair</div><div class="hv-role">Senior Designer · Design</div></div>
+        </div>
+        <span class="hv-badge leave">On Leave</span>
+      </div>
+      <div class="hv-row">
+        <div class="hv-left">
+          <div class="hv-av" style="background:#f59e0b">TM</div>
+          <div><div class="hv-name">Tom Marchetti</div><div class="hv-role">Marketing Lead · Growth</div></div>
+        </div>
+        <span class="hv-badge active">Active</span>
+      </div>
+      <div class="hv-row">
+        <div class="hv-left">
+          <div class="hv-av" style="background:#a855f7">AM</div>
+          <div><div class="hv-name">Aisha Mohammed</div><div class="hv-role">Finance Analyst · Finance</div></div>
+        </div>
+        <span class="hv-badge active">Active</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<section class="section-wrap" id="features">
+  <div class="section-tag">Platform Features</div>
+  <h2 class="section-title">Everything your HR team needs</h2>
+  <p class="section-sub">One platform for the full employee lifecycle — from first day to last, and everything in between.</p>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon ic-green">👥</div>
+      <div class="feat-name">People &amp; Directory</div>
+      <div class="feat-desc">Centralized employee directory, org charts, onboarding workflows, and lifecycle management.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-purple">🤖</div>
+      <div class="feat-name">AI Turnover Prediction</div>
+      <div class="feat-desc">Our AI flags at-risk employees early so you can invest in retention before it's too late.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-amber">🏆</div>
+      <div class="feat-name">Recognition Wall</div>
+      <div class="feat-desc">Peer-to-peer kudos, public achievements, and a culture of appreciation built in.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-blue">📊</div>
+      <div class="feat-name">Smart Analytics</div>
+      <div class="feat-desc">Real-time workforce insights, headcount trends, and diversity dashboards.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-orange">🎯</div>
+      <div class="feat-name">Performance &amp; Goals</div>
+      <div class="feat-desc">Set OKRs, run review cycles, track progress, and do meaningful 360° reviews.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-teal">🌍</div>
+      <div class="feat-name">Payroll Compliance</div>
+      <div class="feat-desc">Stay compliant with local labor laws across multiple regions and currencies.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-green">🌿</div>
+      <div class="feat-name">Leave Management</div>
+      <div class="feat-desc">One-click leave approvals, balance tracking, and team calendars.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-rose">❤️</div>
+      <div class="feat-name">Retention Programs</div>
+      <div class="feat-desc">Built-in career roadmaps, mentorship matching, and financial incentive workflows.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-indigo">📋</div>
+      <div class="feat-name">Projects &amp; Work Planning</div>
+      <div class="feat-desc">Kanban boards, Gantt views, team roles, sprint planning, and burndown reports.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-sky">📦</div>
+      <div class="feat-name">Asset Management</div>
+      <div class="feat-desc">Track equipment, assign devices, manage warranties and procurement across your fleet.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-blue">✉️</div>
+      <div class="feat-name">MailFlow Email Automation</div>
+      <div class="feat-desc">AI-powered cold email sequences, lead segmentation, SMTP/Gmail connect, and analytics.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-lime">💰</div>
+      <div class="feat-name">Finance &amp; Invoicing</div>
+      <div class="feat-desc">Manage invoices, payroll records, and expenses with full department-level reporting.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-green">🎙️</div>
+      <div class="feat-name">Voice AI Agents</div>
+      <div class="feat-desc">Deploy AI voice agents for onboarding, exit interviews, HR helpdesk, and pulse surveys.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-purple">🔌</div>
+      <div class="feat-name">Integration Marketplace</div>
+      <div class="feat-desc">One-click connections to QuickBooks, monday.com, BambooHR, Slack, and more.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-amber">📈</div>
+      <div class="feat-name">Project Reports</div>
+      <div class="feat-desc">Burndown charts, capacity heatmaps, Gantt overviews, and AI-generated status updates.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon ic-teal">🧑‍💼</div>
+      <div class="feat-name">Hiring &amp; Recruitment</div>
+      <div class="feat-desc">Post jobs, manage applicants through pipeline stages, and track offer status.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PRICING -->
+<section class="section-wrap section-bg" id="pricing">
+  <div class="section-tag">Pricing</div>
+  <h2 class="section-title">Simple, transparent pricing</h2>
+  <p class="section-sub">Scale up as your team grows. Start free, no credit card needed.</p>
+
+  <div class="pricing-grid">
+
+    <!-- Core -->
+    <div class="price-card">
+      <div class="price-plan">Core</div>
+      <div class="price-tagline">Essential HR tools for growing teams</div>
+      <div class="price-amount">
+        <div class="price-dollar">$20</div>
+        <div class="price-period">/employee/mo</div>
+      </div>
+      <div class="price-trial">14-day free trial included</div>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Employee data management</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Leave &amp; benefits tracking</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hiring &amp; onboarding</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Basic reporting</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Time tracking</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Email support</li>
+      </ul>
+      <div class="price-cta">
+        <a href="/sign-up" class="btn btn-outline" style="width:100%;justify-content:center;">Start Free Trial</a>
+      </div>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="price-plan" style="color:var(--primary)">Pro</div>
+      <div class="price-tagline">Performance &amp; employee experience tools</div>
+      <div class="price-amount">
+        <div class="price-dollar">$25</div>
+        <div class="price-period">/employee/mo</div>
+      </div>
+      <div class="price-trial">14-day free trial included</div>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pf-inherit">Everything in Core</span></li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Performance management</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Employee recognition wall</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Community &amp; announcements</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Turnover risk prediction (AI)</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Career growth roadmaps</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Wellbeing &amp; retention tools</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Advanced analytics</li>
+      </ul>
+      <div class="price-cta">
+        <a href="/sign-up" class="btn btn-primary" style="width:100%;justify-content:center;">Start Free Trial</a>
+      </div>
+    </div>
+
+    <!-- Elite -->
+    <div class="price-card">
+      <div class="price-plan">Elite</div>
+      <div class="price-tagline">Enterprise-grade HR for complex orgs</div>
+      <div class="price-amount">
+        <div class="price-dollar">$35</div>
+        <div class="price-period">/employee/mo</div>
+      </div>
+      <div class="price-trial">14-day free trial included</div>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pf-inherit">Everything in Pro</span></li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Local payroll compliance</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Smart workforce analytics</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Equity &amp; profit share tools</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Salary benchmarking</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Retention bonus workflows</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dedicated success manager</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SLA-backed support</li>
+      </ul>
+      <div class="price-cta">
+        <a href="/sign-up" class="btn btn-outline" style="width:100%;justify-content:center;">Start Free Trial</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- VOICE AI PRICING -->
+<section class="section-wrap" id="voice">
+  <div class="section-tag">Voice AI Add-on</div>
+  <h2 class="section-title">AI-powered voice agents for HR</h2>
+  <p class="section-sub">Deploy voice AI agents that handle onboarding calls, exit interviews, pulse surveys, and more. Available as an add-on to any HR plan.</p>
+
+  <div class="voice-grid">
+
+    <!-- Starter -->
+    <div class="price-card">
+      <div class="price-plan">Voice AI Starter</div>
+      <div class="price-tagline">500 calls/mo · 2 agents</div>
+      <div class="price-amount">
+        <div class="price-dollar">$49</div>
+        <div class="price-period">/month</div>
+      </div>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>2 AI agents of your choice</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>500 voice minutes/month</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>12 languages</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Basic analytics dashboard</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Email support</li>
+      </ul>
+      <div class="price-cta"><a href="/sign-up" class="btn btn-outline" style="width:100%;justify-content:center;">Upgrade Now</a></div>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card featured">
+      <div class="featured-badge">Best Value</div>
+      <div class="price-plan" style="color:var(--primary)">Voice AI Pro</div>
+      <div class="price-tagline">Unlimited calls · 6 agents</div>
+      <div class="price-amount">
+        <div class="price-dollar">$129</div>
+        <div class="price-period">/month</div>
+      </div>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All 6 AI agents</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unlimited voice minutes</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>20+ languages</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Full analytics + sentiment reports</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Slack/email delivery</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Custom question banks</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Priority support</li>
+      </ul>
+      <div class="price-cta"><a href="/sign-up" class="btn btn-primary" style="width:100%;justify-content:center;">Upgrade Now</a></div>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="price-card">
+      <div class="price-plan">Voice AI Enterprise</div>
+      <div class="price-tagline">Custom · Custom agents</div>
+      <div class="price-amount">
+        <div class="price-dollar" style="font-size:36px">Custom</div>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:24px;">Talk to sales</div>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Custom AI agent development</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>White-label voice persona</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CRM/ATS deep integrations</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dedicated AI success manager</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SLA guarantee</li>
+        <li><span class="pf-check"><svg viewBox="0 0 10 10" fill="none"><polyline points="1.5,5 4,7.5 8.5,2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>On-premise deployment option</li>
+      </ul>
+      <div class="price-cta"><a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">Contact Sales</a></div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- AGENTS -->
+<section class="section-wrap section-bg">
+  <div class="section-tag">Available Agents</div>
+  <h2 class="section-title">Meet your AI HR team</h2>
+  <p class="section-sub">Six specialized voice agents — each trained for a specific HR use case, available 24/7 in multiple languages.</p>
+
+  <div class="agents-grid">
+
+    <div class="agent-card">
+      <span class="agent-emoji">🎉</span>
+      <div class="agent-name">Onboarding Concierge</div>
+      <div class="agent-desc">A friendly AI voice agent that guides new hires through their first week — answering questions, walking through benefits, and scheduling meetings. Available 24/7.</div>
+      <div class="agent-stats">
+        <div class="as"><div class="as-num">24/7</div><div class="as-lbl">calls</div></div>
+        <div class="as"><div class="as-num">12</div><div class="as-lbl">languages</div></div>
+        <div class="as"><div class="as-num">94%</div><div class="as-lbl">satisfaction</div></div>
+      </div>
+      <button class="agent-btn">Activate Agent</button>
+    </div>
+
+    <div class="agent-card">
+      <span class="agent-emoji">🤝</span>
+      <div class="agent-name">HR HelpDesk Agent</div>
+      <div class="agent-desc">Let employees call or message the HR AI agent for instant answers on leave balances, payroll queries, and company policies — no waiting for an HR rep.</div>
+      <div class="agent-stats">
+        <div class="as"><div class="as-num">∞</div><div class="as-lbl">concurrent</div></div>
+        <div class="as"><div class="as-num">20+</div><div class="as-lbl">languages</div></div>
+        <div class="as"><div class="as-num">91%</div><div class="as-lbl">satisfaction</div></div>
+      </div>
+      <button class="agent-btn">Activate Agent</button>
+    </div>
+
+    <div class="agent-card">
+      <span class="agent-emoji">🚪</span>
+      <div class="agent-name">Exit Interview Agent</div>
+      <div class="agent-desc">Conduct structured, empathetic exit interviews by voice or chat. The AI extracts sentiment, themes, and retention signals and delivers a summary report.</div>
+      <div class="agent-stats">
+        <div class="as"><div class="as-num">Async</div><div class="as-lbl">calls</div></div>
+        <div class="as"><div class="as-num">8</div><div class="as-lbl">languages</div></div>
+        <div class="as"><div class="as-num">88%</div><div class="as-lbl">satisfaction</div></div>
+      </div>
+      <button class="agent-btn">Activate Agent</button>
+    </div>
+
+    <div class="agent-card">
+      <span class="agent-emoji">📊</span>
+      <div class="agent-name">Pulse Survey Agent</div>
+      <div class="agent-desc">Run weekly or monthly employee pulse surveys via automated voice calls or WhatsApp. Get real-time eNPS scores and engagement insights without manual effort.</div>
+      <div class="agent-stats">
+        <div class="as"><div class="as-num">Sched.</div><div class="as-lbl">calls</div></div>
+        <div class="as"><div class="as-num">10</div><div class="as-lbl">languages</div></div>
+        <div class="as"><div class="as-num">89%</div><div class="as-lbl">satisfaction</div></div>
+      </div>
+      <button class="agent-btn">Activate Agent</button>
+    </div>
+
+    <div class="agent-card">
+      <span class="agent-emoji">🔍</span>
+      <div class="agent-name">AI Recruiter Screener</div>
+      <div class="agent-desc">Automatically conduct first-round phone screens for job applicants. The AI asks role-specific questions, scores answers, and delivers transcripts with recommendations.</div>
+      <div class="agent-stats">
+        <div class="as"><div class="as-num">∞</div><div class="as-lbl">calls</div></div>
+        <div class="as"><div class="as-num">15</div><div class="as-lbl">languages</div></div>
+        <div class="as"><div class="as-num">87%</div><div class="as-lbl">satisfaction</div></div>
+      </div>
+      <button class="agent-btn">Activate Agent</button>
+    </div>
+
+    <div class="agent-card">
+      <span class="agent-emoji">🏆</span>
+      <div class="agent-name">Manager Coach</div>
+      <div class="agent-desc">An AI coaching agent that helps managers prepare for 1:1s, performance conversations, and difficult feedback. Provides real-time script guidance.</div>
+      <div class="agent-stats">
+        <div class="as"><div class="as-num">On-dem.</div><div class="as-lbl">calls</div></div>
+        <div class="as"><div class="as-num">5</div><div class="as-lbl">languages</div></div>
+        <div class="as"><div class="as-num">92%</div><div class="as-lbl">satisfaction</div></div>
+      </div>
+      <button class="agent-btn">Activate Agent</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Your people deserve better <span>tools.</span></h2>
+  <p>Join thousands of teams already using PeopleOS to manage their workforce.</p>
+  <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+    <a href="/sign-up" class="btn btn-primary btn-xl">Start Free Trial &rarr;</a>
+    <a href="/dashboard" class="btn btn-outline btn-xl" style="border-color:rgba(255,255,255,0.2);color:#94a3b8;">Explore the app</a>
+  </div>
+  <div class="cta-trust">14-day free trial · No credit card required · Cancel anytime</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">HR</div>
+    <span class="logo-name">PeopleOS</span>
+  </a>
+  <div class="footer-copy">© 2026 PeopleOS. Built for modern teams.</div>
+  <div class="footer-links">
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="team.html">Team</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="nonprofits.html">Nonprofits</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+</footer>
+
+</body>
+</html>

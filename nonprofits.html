@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nonprofit Program — PeopleOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:       #22c55e;
+      --primary-dark:  #16a34a;
+      --primary-light: #dcfce7;
+      --primary-dim:   rgba(34,197,94,0.1);
+      --bg:            #ffffff;
+      --bg-subtle:     #f8fafc;
+      --bg-muted:      #f1f5f9;
+      --border:        #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary:  #0f172a;
+      --text-secondary:#475569;
+      --text-muted:    #94a3b8;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md:     0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg:     0 20px 40px rgba(0,0,0,0.10);
+      --radius:        12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #fff; letter-spacing: -0.5px;
+    }
+    .logo-name { font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.4px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--primary); font-weight: 600; }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+    /* ─── BUTTONS ─── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.18s; white-space: nowrap; font-family: 'Inter', sans-serif; }
+    .btn-outline { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(34,197,94,0.35); }
+    .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 10px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--primary-dim);
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 720px; margin: 0 auto; }
+    .np-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--primary-light); border: 1px solid rgba(34,197,94,0.3);
+      padding: 5px 14px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .np-badge-text { font-size: 12px; font-weight: 700; color: var(--primary-dark); letter-spacing: 0.04em; text-transform: uppercase; }
+    .hero-headline {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(36px, 4.5vw, 54px);
+      font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--text-primary); margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 17px; color: var(--text-secondary);
+      line-height: 1.7; margin-bottom: 40px;
+      max-width: 560px; margin-left: auto; margin-right: auto;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 0;
+      border: 1px solid rgba(34,197,94,0.25);
+      border-radius: 14px; overflow: hidden;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      max-width: 520px; margin: 0 auto;
+    }
+    .hero-stat {
+      flex: 1; padding: 20px 24px; text-align: center;
+    }
+    .hero-stat + .hero-stat { border-left: 1px solid rgba(34,197,94,0.2); }
+    .stat-value {
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px; font-weight: 800;
+      color: var(--primary-dark); letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; font-weight: 500; }
+
+    /* ─── SECTION WRAP ─── */
+    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 80px 48px; }
+    .section-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 12px; }
+    .section-title { font-family: 'Manrope', sans-serif; font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 10px; }
+    .section-sub { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 48px; }
+
+    /* ─── BENEFIT CARDS ─── */
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .benefit-card {
+      border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 32px 28px; background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .benefit-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 28px rgba(34,197,94,0.12);
+      transform: translateY(-2px);
+    }
+    .benefit-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+    .benefit-title { font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+    .benefit-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ─── ELIGIBILITY ─── */
+    .eligibility-section { background: var(--bg-subtle); }
+    .eligibility-inner { max-width: 1100px; margin: 0 auto; padding: 80px 48px; }
+    .eligibility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-top: 4px; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 13px;
+      font-size: 14.5px; color: var(--text-secondary); line-height: 1.55;
+    }
+    .check-icon {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary-light); border: 1.5px solid rgba(34,197,94,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .check-icon svg { width: 11px; height: 11px; stroke: var(--primary-dark); stroke-width: 2.5; fill: none; }
+    .elig-note {
+      margin-top: 28px; padding: 16px 18px;
+      background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.2);
+      border-radius: 10px; font-size: 13.5px; color: var(--primary-dark); line-height: 1.6;
+    }
+    .elig-visual {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 32px; box-shadow: var(--shadow-md);
+    }
+    .elig-visual-title { font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 20px; }
+    .elig-stat-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .elig-stat-row:last-child { border-bottom: none; }
+    .elig-stat-label { font-size: 13px; color: var(--text-secondary); }
+    .elig-stat-val { font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 800; color: var(--primary-dark); }
+
+    /* ─── FORM ─── */
+    .form-section { padding: 80px 48px; }
+    .form-container { max-width: 640px; margin: 0 auto; }
+    .form-card {
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 48px;
+      box-shadow: var(--shadow-md);
+    }
+    .form-header { margin-bottom: 32px; }
+    .form-title { font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; letter-spacing: -0.02em; }
+    .form-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .form-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 28px; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-grid-2 .form-group { margin-bottom: 0; }
+    .form-grid-2-wrap { margin-bottom: 16px; }
+
+    label {
+      font-size: 13px; font-weight: 600; color: var(--text-primary);
+    }
+    .req { color: var(--primary-dark); margin-left: 1px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+    }
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="url"]::placeholder,
+    input[type="tel"]::placeholder,
+    textarea::placeholder { color: var(--text-muted); }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="url"]:focus,
+    input[type="tel"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.1);
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    textarea { resize: vertical; line-height: 1.6; }
+
+    .btn-submit {
+      width: 100%; padding: 14px;
+      border-radius: 10px; font-size: 15px; font-weight: 700;
+      background: var(--primary); color: #fff;
+      border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: all 0.18s; margin-top: 8px;
+    }
+    .btn-submit:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34,197,94,0.35); }
+
+    .form-note {
+      margin-top: 16px; font-size: 12.5px;
+      color: var(--text-muted); text-align: center; line-height: 1.6;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-section { background: var(--bg-subtle); }
+    .faq-inner { max-width: 720px; margin: 0 auto; padding: 80px 48px; }
+    .faq-list { display: flex; flex-direction: column; gap: 0; margin-top: 32px; border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; }
+    details {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      list-style: none; padding: 20px 24px;
+      font-size: 15px; font-weight: 600; color: var(--text-primary);
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: var(--bg-subtle); }
+    .faq-chevron {
+      width: 18px; height: 18px; flex-shrink: 0;
+      color: var(--text-muted); transition: transform 0.2s;
+    }
+    details[open] summary { color: var(--primary-dark); background: rgba(34,197,94,0.04); }
+    details[open] .faq-chevron { transform: rotate(180deg); color: var(--primary); }
+    .faq-body {
+      padding: 0 24px 20px; font-size: 14px;
+      color: var(--text-secondary); line-height: 1.7;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer-wrap {
+      border-top: 1px solid var(--border);
+      padding: 36px 48px;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text-secondary); }
+    .footer-copy { font-size: 13px; color: var(--text-muted); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px; }
+      .hero-stats { flex-direction: column; max-width: 300px; }
+      .hero-stat + .hero-stat { border-left: none; border-top: 1px solid rgba(34,197,94,0.2); }
+      .section-wrap { padding: 60px 24px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .eligibility-inner { padding: 60px 24px; }
+      .eligibility-grid { grid-template-columns: 1fr; gap: 36px; }
+      .form-section { padding: 60px 24px; }
+      .form-card { padding: 32px 24px; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .faq-inner { padding: 60px 24px; }
+      .footer-wrap { padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-mark">HR</div>
+      <span class="logo-name">PeopleOS</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="features.html">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="nonprofits.html" class="active">Nonprofits</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="signin.html" class="btn btn-outline">Sign In</a>
+      <a href="/sign-up" class="btn btn-primary">Start Free Trial</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="np-badge">
+        <span class="np-badge-text">Nonprofit Program</span>
+      </div>
+      <h1 class="hero-headline">HR software that gives&nbsp;back</h1>
+      <p class="hero-sub">Verified nonprofits get 50% off PeopleOS, forever. Apply below — we review every application within 5 business days.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="stat-value">50% off</div>
+          <div class="stat-label">forever</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value">5-day</div>
+          <div class="stat-label">review</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-value">500+</div>
+          <div class="stat-label">nonprofits applied</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section>
+    <div class="section-wrap" style="text-align:center;">
+      <div class="section-tag">What you get</div>
+      <h2 class="section-title">Everything you need, at half the price</h2>
+      <p class="section-sub" style="max-width:480px;margin-left:auto;margin-right:auto;">Full access to every PeopleOS feature. No reduced functionality, no expiry date — just meaningful savings for the organisations that need them most.</p>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">💸</span>
+          <div class="benefit-title">50% Off Forever</div>
+          <p class="benefit-desc">All plans at half price for the life of your account. No time limit, no catch.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">🚀</span>
+          <div class="benefit-title">Dedicated Onboarding</div>
+          <p class="benefit-desc">A real human will guide your team through setup at no extra cost.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">🤝</span>
+          <div class="benefit-title">Priority Support</div>
+          <p class="benefit-desc">Skip the queue. Nonprofits get priority email and chat support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELIGIBILITY -->
+  <section class="eligibility-section">
+    <div class="eligibility-inner">
+      <div class="eligibility-grid">
+        <div>
+          <div class="section-tag">Eligibility</div>
+          <h2 class="section-title">Are you eligible?</h2>
+          <p class="section-sub" style="margin-bottom:28px;">You qualify if <strong>ALL</strong> of the following apply:</p>
+          <ul class="checklist">
+            <li>
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <span>Registered nonprofit or charitable organisation (501(c)(3) or equivalent)</span>
+            </li>
+            <li>
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <span>Team size under 500 employees</span>
+            </li>
+            <li>
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <span>Not a political party, lobbying group, or government entity</span>
+            </li>
+            <li>
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <span>Active mission with documented charitable purpose</span>
+            </li>
+            <li>
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <span>Website or registration document available for verification</span>
+            </li>
+          </ul>
+          <div class="elig-note">
+            🌍 We welcome applications from nonprofits worldwide, not just the US.
+          </div>
+        </div>
+        <div>
+          <div class="elig-visual">
+            <div class="elig-visual-title">Program at a glance</div>
+            <div class="elig-stat-row">
+              <span class="elig-stat-label">Discount amount</span>
+              <span class="elig-stat-val">50% off</span>
+            </div>
+            <div class="elig-stat-row">
+              <span class="elig-stat-label">Duration</span>
+              <span class="elig-stat-val">Forever</span>
+            </div>
+            <div class="elig-stat-row">
+              <span class="elig-stat-label">Review time</span>
+              <span class="elig-stat-val">5 business days</span>
+            </div>
+            <div class="elig-stat-row">
+              <span class="elig-stat-label">Max team size</span>
+              <span class="elig-stat-val">500 employees</span>
+            </div>
+            <div class="elig-stat-row">
+              <span class="elig-stat-label">Onboarding</span>
+              <span class="elig-stat-val">Included</span>
+            </div>
+            <div class="elig-stat-row">
+              <span class="elig-stat-label">Support tier</span>
+              <span class="elig-stat-val">Priority</span>
+            </div>
+            <div class="elig-stat-row">
+              <span class="elig-stat-label">Geographic coverage</span>
+              <span class="elig-stat-val">Worldwide</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION FORM -->
+  <section class="form-section">
+    <div class="form-container">
+      <div style="text-align:center;margin-bottom:36px;">
+        <div class="section-tag">Apply</div>
+        <h2 class="section-title">Apply for Nonprofit Access</h2>
+        <p class="section-sub" style="margin-bottom:0;">Complete the form below. We'll review your application and contact you within 5 business days.</p>
+      </div>
+      <div class="form-card">
+        <form action="#" method="POST" novalidate>
+
+          <!-- Row 1 -->
+          <div class="form-grid-2-wrap">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="org-name">Organisation Name<span class="req">*</span></label>
+                <input type="text" id="org-name" name="org_name" placeholder="Green Futures Foundation" required>
+              </div>
+              <div class="form-group">
+                <label for="reg-number">Registration Number<span class="req">*</span></label>
+                <input type="text" id="reg-number" name="reg_number" placeholder="e.g. 12-3456789" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="form-grid-2-wrap">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="country">Country<span class="req">*</span></label>
+                <input type="text" id="country" name="country" placeholder="United States" required>
+              </div>
+              <div class="form-group">
+                <label for="website">Website URL<span class="req">*</span></label>
+                <input type="url" id="website" name="website" placeholder="https://yourorg.org" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="form-grid-2-wrap">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="contact-name">Contact Name<span class="req">*</span></label>
+                <input type="text" id="contact-name" name="contact_name" placeholder="Jane Smith" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address<span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="jane@yourorg.org" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="form-grid-2-wrap">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+              </div>
+              <div class="form-group">
+                <label for="team-size">Team Size<span class="req">*</span></label>
+                <select id="team-size" name="team_size" required>
+                  <option value="" disabled selected>Select team size</option>
+                  <option value="1-10">1–10 employees</option>
+                  <option value="11-50">11–50 employees</option>
+                  <option value="51-200">51–200 employees</option>
+                  <option value="201-500">201–500 employees</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 5 -->
+          <div class="form-group">
+            <label for="mission">Mission Statement<span class="req">*</span></label>
+            <textarea id="mission" name="mission" rows="3" placeholder="Describe your organisation's mission in 2-3 sentences" required></textarea>
+          </div>
+
+          <!-- Row 6 -->
+          <div class="form-group" style="margin-bottom:24px;">
+            <label for="use-case">How will PeopleOS help your mission?<span class="req">*</span></label>
+            <textarea id="use-case" name="use_case" rows="3" placeholder="Tell us specifically how you plan to use PeopleOS" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Apply for Nonprofit Access →</button>
+        </form>
+        <p class="form-note">Applications reviewed within 5 business days. We'll contact you at the email provided. Approved organisations receive a discount code to apply at checkout.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div style="text-align:center;">
+        <div class="section-tag">FAQ</div>
+        <h2 class="section-title">Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>
+            How long does approval take?
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="faq-body">We review every application manually within 5 business days. You'll receive an email with your decision and (if approved) a discount code.</div>
+        </details>
+        <details>
+          <summary>
+            Do I need to renew my discount?
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="faq-body">No. Once approved, your 50% discount applies forever as long as your organisation retains nonprofit status.</div>
+        </details>
+        <details>
+          <summary>
+            What if our team grows beyond 500?
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="faq-body">Contact us. We handle larger nonprofits case-by-case and will work with you on fair pricing.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-wrap">
+      <span class="footer-copy">© 2026 PeopleOS</span>
+      <div class="footer-links">
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="team.html">Team</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="nonprofits.html">Nonprofits</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

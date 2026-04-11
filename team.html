@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team — PeopleOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:       #22c55e;
+      --primary-dark:  #16a34a;
+      --primary-light: #dcfce7;
+      --primary-dim:   rgba(34,197,94,0.1);
+      --bg:            #ffffff;
+      --bg-subtle:     #f8fafc;
+      --bg-muted:      #f1f5f9;
+      --border:        #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary:  #0f172a;
+      --text-secondary:#475569;
+      --text-muted:    #94a3b8;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md:     0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg:     0 20px 40px rgba(0,0,0,0.10);
+      --radius:        12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #fff; letter-spacing: -0.5px;
+    }
+    .logo-name { font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.4px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active { color: var(--text-primary); font-weight: 600; }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+    /* ─── BUTTONS ─── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.18s; white-space: nowrap; }
+    .btn-outline { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(34,197,94,0.35); }
+    .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 10px; }
+    .btn-xl { padding: 15px 34px; font-size: 16px; border-radius: 11px; font-weight: 700; }
+
+    /* ─── SECTION WRAP ─── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 48px; }
+    .section-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 12px; }
+    .section-title { font-family: 'Manrope', sans-serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 16px; }
+    .section-sub { font-size: 17px; color: var(--text-secondary); line-height: 1.7; max-width: 560px; }
+
+    /* ─── HERO ─── */
+    .hero-section {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 720px; margin: 0 auto; }
+    .hero-inner .section-sub { max-width: 100%; margin: 0 auto; }
+
+    /* ─── MISSION STRIP ─── */
+    .mission-strip {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 64px 48px;
+    }
+    .mission-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;
+    }
+    .mission-value { text-align: center; }
+    .mv-emoji { font-size: 40px; margin-bottom: 16px; display: block; line-height: 1; }
+    .mv-title { font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .mv-desc { font-size: 14px; color: #94a3b8; line-height: 1.65; }
+
+    /* ─── TEAM GRID ─── */
+    .team-section { max-width: 1200px; margin: 0 auto; padding: 80px 48px; }
+    .team-header { margin-bottom: 48px; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .team-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .team-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 32px rgba(34,197,94,0.10);
+      transform: translateY(-2px);
+    }
+    .avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Manrope', sans-serif;
+      font-size: 18px; font-weight: 800; color: #fff;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+    .member-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px; font-weight: 800;
+      color: var(--text-primary); margin-bottom: 3px;
+      letter-spacing: -0.02em;
+    }
+    .member-role {
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--primary-dark); margin-bottom: 12px;
+    }
+    .member-bio {
+      font-size: 13.5px; color: var(--text-secondary);
+      line-height: 1.65; margin-bottom: 16px;
+    }
+    .member-linkedin {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12.5px; font-weight: 600; color: var(--text-muted);
+      text-decoration: none; transition: color 0.15s;
+    }
+    .member-linkedin:hover { color: #0a66c2; }
+    .member-linkedin svg { width: 14px; height: 14px; }
+
+    /* ─── HIRING CTA ─── */
+    .hiring-section {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .hiring-inner { max-width: 540px; margin: 0 auto; }
+    .hiring-inner h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800; color: var(--text-primary);
+      letter-spacing: -0.025em; margin-bottom: 12px;
+    }
+    .hiring-inner p { font-size: 16px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.65; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 48px;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text-secondary); }
+    .footer-copy { font-size: 13px; color: var(--text-muted); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .mission-inner { grid-template-columns: 1fr; gap: 36px; max-width: 480px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero-section { padding: 60px 20px; }
+      .mission-strip { padding: 52px 20px; }
+      .team-section { padding: 60px 20px; }
+      .hiring-section { padding: 60px 20px; }
+      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">HR</div>
+    <span class="logo-name">PeopleOS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="team.html" class="active">Team</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="nonprofits.html">Nonprofits</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="signin.html" class="btn btn-outline">Sign In</a>
+    <a href="/sign-up" class="btn btn-primary">Start Free Trial</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-inner">
+    <p class="section-tag">Our Team</p>
+    <h1 class="section-title">Built by people who love HR</h1>
+    <p class="section-sub">We're a team of HR professionals, engineers, and designers on a mission to make work better for everyone.</p>
+  </div>
+</section>
+
+<!-- MISSION STRIP -->
+<section class="mission-strip">
+  <div class="mission-inner">
+    <div class="mission-value">
+      <span class="mv-emoji">🧑‍🤝‍🧑</span>
+      <h3 class="mv-title">People First</h3>
+      <p class="mv-desc">Every decision we make starts with asking: is this good for the people using it?</p>
+    </div>
+    <div class="mission-value">
+      <span class="mv-emoji">⚡</span>
+      <h3 class="mv-title">Move Fast</h3>
+      <p class="mv-desc">We ship weekly. Real features, not roadmap promises.</p>
+    </div>
+    <div class="mission-value">
+      <span class="mv-emoji">🔍</span>
+      <h3 class="mv-title">Radical Transparency</h3>
+      <p class="mv-desc">Pricing is public. Roadmap is public. We have nothing to hide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM GRID -->
+<section class="team-section">
+  <div class="team-header">
+    <p class="section-tag">The People Behind PeopleOS</p>
+    <h2 class="section-title">Meet the team</h2>
+  </div>
+  <div class="team-grid">
+
+    <!-- 1 Sarah Chen -->
+    <div class="team-card">
+      <div class="avatar" style="background:#22c55e;">SC</div>
+      <div class="member-name">Sarah Chen</div>
+      <div class="member-role">CEO &amp; Co-Founder</div>
+      <p class="member-bio">Former Head of People at two unicorns, building the HR platform she always wished existed.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 2 Marcus Williams -->
+    <div class="team-card">
+      <div class="avatar" style="background:#3b82f6;">MW</div>
+      <div class="member-name">Marcus Williams</div>
+      <div class="member-role">CTO &amp; Co-Founder</div>
+      <p class="member-bio">15 years building HR infrastructure at scale. Passionate about developer experience.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 3 Priya Patel -->
+    <div class="team-card">
+      <div class="avatar" style="background:#8b5cf6;">PP</div>
+      <div class="member-name">Priya Patel</div>
+      <div class="member-role">Head of Product</div>
+      <p class="member-bio">Turns customer pain into elegant product decisions. Former BambooHR PM.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 4 Tom Eriksson -->
+    <div class="team-card">
+      <div class="avatar" style="background:#f59e0b;">TE</div>
+      <div class="member-name">Tom Eriksson</div>
+      <div class="member-role">Head of Design</div>
+      <p class="member-bio">Obsessed with making complex HR workflows feel effortless. Ex-Figma.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 5 Aisha Johnson -->
+    <div class="team-card">
+      <div class="avatar" style="background:#ec4899;">AJ</div>
+      <div class="member-name">Aisha Johnson</div>
+      <div class="member-role">Head of Customer Success</div>
+      <p class="member-bio">Has onboarded 200+ teams. Knows every edge case by heart.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 6 David Kim -->
+    <div class="team-card">
+      <div class="avatar" style="background:#14b8a6;">DK</div>
+      <div class="member-name">David Kim</div>
+      <div class="member-role">Lead Engineer</div>
+      <p class="member-bio">Built the Prisma integration layer and keeps the ship sailing smoothly.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 7 Emma Rodriguez -->
+    <div class="team-card">
+      <div class="avatar" style="background:#f97316;">ER</div>
+      <div class="member-name">Emma Rodriguez</div>
+      <div class="member-role">Lead Engineer</div>
+      <p class="member-bio">Full-stack wizard. If it's fast and beautiful, Emma probably built it.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 8 James O'Brien -->
+    <div class="team-card">
+      <div class="avatar" style="background:#6366f1;">JO</div>
+      <div class="member-name">James O'Brien</div>
+      <div class="member-role">Head of Sales</div>
+      <p class="member-bio">Spent 10 years in HR software sales. Now finally selling something he believes in.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 9 Lily Zhang -->
+    <div class="team-card">
+      <div class="avatar" style="background:#ef4444;">LZ</div>
+      <div class="member-name">Lily Zhang</div>
+      <div class="member-role">Head of Marketing</div>
+      <p class="member-bio">Turns product features into stories that resonate. Ex-Rippling.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <!-- 10 Noah Adeyemi -->
+    <div class="team-card">
+      <div class="avatar" style="background:#84cc16;">NA</div>
+      <div class="member-name">Noah Adeyemi</div>
+      <div class="member-role">Head of Partnerships</div>
+      <p class="member-bio">Building the integration ecosystem one partnership at a time.</p>
+      <a href="#" class="member-linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WE'RE HIRING -->
+<section class="hiring-section">
+  <div class="hiring-inner">
+    <h2>Want to join the team?</h2>
+    <p>We're hiring across engineering, design, and customer success.</p>
+    <a href="#" class="btn btn-primary btn-lg">View Open Roles &rarr;</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">&copy; 2026 PeopleOS</span>
+  <nav class="footer-links">
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="team.html">Team</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="nonprofits.html">Nonprofits</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </nav>
+</footer>
+
+</body>
+</html>

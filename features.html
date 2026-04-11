@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features — PeopleOS HR Platform</title>
+  <meta name="description" content="Explore every feature PeopleOS offers — from people directory and leave management to AI voice agents, payroll compliance, and advanced analytics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:       #22c55e;
+      --primary-dark:  #16a34a;
+      --primary-light: #dcfce7;
+      --primary-dim:   rgba(34,197,94,0.1);
+      --bg:            #ffffff;
+      --bg-subtle:     #f8fafc;
+      --bg-muted:      #f1f5f9;
+      --border:        #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary:  #0f172a;
+      --text-secondary:#475569;
+      --text-muted:    #94a3b8;
+      --text-light:    #cbd5e1;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:     0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg:     0 20px 40px rgba(0,0,0,0.10), 0 8px 16px rgba(0,0,0,0.06);
+      --radius:        12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #fff; letter-spacing: -0.5px;
+    }
+    .logo-name { font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.4px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+    .nav-links a.active { font-weight: 600; color: var(--primary-dark); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+    /* ─── BUTTONS ─── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.18s; white-space: nowrap; }
+    .btn-outline { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(34,197,94,0.35); }
+    .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 10px; }
+    .btn-xl { padding: 15px 34px; font-size: 16px; border-radius: 11px; font-weight: 700; }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 48px 72px;
+      text-align: center;
+    }
+    .page-hero-inner { max-width: 720px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--primary-dim); border: 1px solid rgba(34,197,94,0.2);
+      padding: 5px 12px 5px 8px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .badge-text { font-size: 12px; font-weight: 600; color: var(--primary-dark); }
+    .page-hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+    .page-hero h1 .green { color: var(--primary); }
+    .page-hero p {
+      font-size: 17px; color: var(--text-secondary); line-height: 1.7;
+      max-width: 560px; margin: 0 auto 36px;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+    .hero-trust { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); flex-wrap: wrap; }
+    .trust-sep { color: var(--border-strong); }
+
+    /* ─── SECTION WRAP ─── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 88px 48px; }
+    .section-bg { background: var(--bg-subtle); }
+    .section-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 12px; }
+    .section-title { font-family: 'Manrope', sans-serif; font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 12px; }
+    .section-sub { font-size: 16px; color: var(--text-secondary); line-height: 1.7; max-width: 520px; margin-bottom: 52px; }
+
+    /* ─── FEATURE TILES GRID ─── */
+    .feat-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feat-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .feat-tile {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .feat-tile:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 24px rgba(34,197,94,0.09);
+      transform: translateY(-2px);
+    }
+    .section-bg .feat-tile { background: #fff; }
+    .feat-icon {
+      width: 48px; height: 48px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 16px; flex-shrink: 0;
+    }
+    .feat-name { font-size: 14.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; line-height: 1.35; }
+    .feat-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+
+    /* Icon color classes */
+    .ic-green  { background: #dcfce7; }
+    .ic-blue   { background: #dbeafe; }
+    .ic-purple { background: #ede9fe; }
+    .ic-amber  { background: #fef3c7; }
+    .ic-rose   { background: #ffe4e6; }
+    .ic-teal   { background: #ccfbf1; }
+    .ic-indigo { background: #e0e7ff; }
+    .ic-orange { background: #ffedd5; }
+    .ic-sky    { background: #e0f2fe; }
+    .ic-pink   { background: #fce7f3; }
+    .ic-lime   { background: #ecfccb; }
+    .ic-red    { background: #fee2e2; }
+
+    /* ─── SECTION LAYOUT (text left / grid right for alternating) ─── */
+    .section-inner {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .section-inner.reverse {
+      grid-template-columns: 1fr 300px;
+    }
+    .section-inner.reverse .section-head { order: 2; }
+    .section-inner.reverse .section-body { order: 1; }
+    .section-head { padding-top: 4px; }
+    .section-head .section-sub { margin-bottom: 0; }
+
+    /* ─── SECTION NUMBER ACCENT ─── */
+    .section-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--primary-dim);
+      font-size: 11px; font-weight: 800; color: var(--primary-dark);
+      margin-bottom: 14px;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    /* ─── CTA BAND ─── */
+    .cta-band {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 96px 48px;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 800; color: #fff;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .cta-band h2 span { color: var(--primary); }
+    .cta-band p { font-size: 16px; color: #94a3b8; margin-bottom: 36px; }
+    .cta-trust { font-size: 13px; color: #64748b; margin-top: 20px; }
+
+    /* ─── FOOTER ─── */
+    .footer-outer { border-top: 1px solid var(--border); }
+    footer {
+      border-top: none; padding: 36px 48px;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text-secondary); }
+    .footer-copy { font-size: 13px; color: var(--text-muted); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .section-inner,
+      .section-inner.reverse {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .section-inner.reverse .section-head { order: 0; }
+      .section-inner.reverse .section-body { order: 1; }
+    }
+    @media (max-width: 900px) {
+      .feat-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .page-hero { padding: 60px 20px 52px; }
+      .section-wrap { padding: 60px 20px; }
+      .feat-grid-3, .feat-grid-2 { grid-template-columns: 1fr; }
+      .cta-band { padding: 64px 20px; }
+      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .feat-grid-3, .feat-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">HR</div>
+    <span class="logo-name">PeopleOS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="features.html" class="active">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="nonprofits.html">Nonprofits</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="signin.html" class="btn btn-outline">Sign In</a>
+    <a href="/sign-up" class="btn btn-primary">Start Free Trial</a>
+  </div>
+</nav>
+
+<!-- ─── PAGE HERO ─── -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      <span class="badge-text">9 feature categories · 50+ capabilities</span>
+    </div>
+    <h1>Everything your team needs,<br><span class="green">nothing you don't.</span></h1>
+    <p>PeopleOS packs a full HR suite into one beautifully simple platform — from hiring and onboarding to payroll, recognition, and AI-powered automation.</p>
+    <div class="hero-actions">
+      <a href="/sign-up" class="btn btn-primary btn-xl">Start Free Trial &rarr;</a>
+      <a href="pricing.html" class="btn btn-outline btn-lg">View pricing</a>
+    </div>
+    <div class="hero-trust">
+      <span>14-day free trial</span>
+      <span class="trust-sep">·</span>
+      <span>No credit card required</span>
+      <span class="trust-sep">·</span>
+      <span>Cancel anytime</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     1. PEOPLE & DIRECTORY
+════════════════════════════════════════════════════ -->
+<div>
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-num">01</div>
+        <div class="section-tag">People &amp; Directory</div>
+        <h2 class="section-title">Your whole org, beautifully organised.</h2>
+        <p class="section-sub">A living, searchable directory that keeps every employee's profile, history, and documents in one place — always up to date, always accessible.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-green">👥</div>
+            <div class="feat-name">Employee Profiles &amp; Org Chart</div>
+            <div class="feat-desc">Rich profiles with photo, contact info, role, and department — visualised in an interactive org chart.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-green">🔎</div>
+            <div class="feat-name">Smart Search &amp; Filters</div>
+            <div class="feat-desc">Find anyone by name, role, team, location, or skill in seconds with instant fuzzy search.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-green">🏗️</div>
+            <div class="feat-name">Manager Hierarchy</div>
+            <div class="feat-desc">Define reporting lines clearly so approvals, notifications, and escalations always reach the right person.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-green">📂</div>
+            <div class="feat-name">Document Storage</div>
+            <div class="feat-desc">Attach contracts, certifications, and ID documents directly to an employee's profile — with access controls.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-green">🗓️</div>
+            <div class="feat-name">Employment History</div>
+            <div class="feat-desc">A full audit trail of role changes, promotions, and salary updates — the complete career timeline at a glance.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-green">✏️</div>
+            <div class="feat-name">Custom Fields</div>
+            <div class="feat-desc">Add any data point your business needs — dietary preferences, skill tags, equipment, or anything else.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     2. LEAVE & TIME MANAGEMENT
+════════════════════════════════════════════════════ -->
+<div class="section-bg">
+  <div class="section-wrap">
+    <div class="section-inner reverse">
+      <div class="section-head">
+        <div class="section-num">02</div>
+        <div class="section-tag">Leave &amp; Time Management</div>
+        <h2 class="section-title">Time off, handled without the hassle.</h2>
+        <p class="section-sub">From leave requests to time clock and attendance reports, PeopleOS removes the friction from every step of time management.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-blue">🌿</div>
+            <div class="feat-name">Leave Request &amp; Approval Workflows</div>
+            <div class="feat-desc">Employees request leave in seconds; managers approve or decline with full context right from their inbox.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-blue">⚙️</div>
+            <div class="feat-name">Custom Leave Types &amp; Policies</div>
+            <div class="feat-desc">Create unlimited leave types — annual, sick, parental, unpaid — each with their own rules and allowances.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-blue">🕐</div>
+            <div class="feat-name">Time Clock (Clock In / Out)</div>
+            <div class="feat-desc">Web and mobile time clock with GPS-aware check-in, break tracking, and overtime detection.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-blue">📋</div>
+            <div class="feat-name">Timesheets &amp; Attendance Reports</div>
+            <div class="feat-desc">Summarise hours worked, absences, and late arrivals in clean, exportable reports for payroll.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-blue">🌍</div>
+            <div class="feat-name">Public Holiday Calendars</div>
+            <div class="feat-desc">Automatically apply regional public holidays to team calendars — across multiple countries and offices.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-blue">📈</div>
+            <div class="feat-name">Accrual Engine</div>
+            <div class="feat-desc">Rules-based leave accrual that calculates balances daily, pro-rates for part-timers, and caps carry-over automatically.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     3. PERFORMANCE & GOALS
+════════════════════════════════════════════════════ -->
+<div>
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-num">03</div>
+        <div class="section-tag">Performance &amp; Goals</div>
+        <h2 class="section-title">Set goals that actually get done.</h2>
+        <p class="section-sub">Align your whole organisation around measurable outcomes with OKR-style goal tracking, visual progress rings, and structured 1-on-1 templates.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-amber">🎯</div>
+            <div class="feat-name">OKR-Style Goal Tracking</div>
+            <div class="feat-desc">Define Objectives and Key Results at every level — individual, team, and company-wide — in a unified view.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-amber">📊</div>
+            <div class="feat-name">Progress Rings &amp; Visual Dashboards</div>
+            <div class="feat-desc">Animated progress rings and live dashboards make it instantly clear where things stand across the org.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-amber">🏢</div>
+            <div class="feat-name">Individual, Team &amp; Company Goals</div>
+            <div class="feat-desc">Goals cascade downward so every employee sees how their work connects to the company's bigger picture.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-amber">👤</div>
+            <div class="feat-name">Goal Owner Assignment</div>
+            <div class="feat-desc">Assign single or shared ownership to goals so accountability is always clear and never duplicated.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-amber">🚦</div>
+            <div class="feat-name">Smart Status Tracking</div>
+            <div class="feat-desc">Four clear statuses — On Track, At Risk, Behind, and Completed — with colour-coded signals at every level.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-amber">🤝</div>
+            <div class="feat-name">1-on-1 Meeting Templates</div>
+            <div class="feat-desc">Structured agendas for regular check-ins, linked to goals so conversations stay focused and productive.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     4. RECOGNITION & KUDOS
+════════════════════════════════════════════════════ -->
+<div class="section-bg">
+  <div class="section-wrap">
+    <div class="section-inner reverse">
+      <div class="section-head">
+        <div class="section-num">04</div>
+        <div class="section-tag">Recognition &amp; Kudos</div>
+        <h2 class="section-title">Build a culture of appreciation.</h2>
+        <p class="section-sub">Peer-to-peer recognition, value badges, and a public kudos wall that make every win visible — fostering a team that genuinely celebrates each other.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-rose">🏆</div>
+            <div class="feat-name">Public Recognition Wall</div>
+            <div class="feat-desc">A company-wide feed where kudos are celebrated openly, keeping great work visible to the entire team.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-rose">💌</div>
+            <div class="feat-name">Peer-to-Peer Kudos</div>
+            <div class="feat-desc">Anyone can send a kudos in seconds — no manager approval required — making recognition effortless and frequent.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-rose">🎖️</div>
+            <div class="feat-name">Value Badges</div>
+            <div class="feat-desc">Tag kudos with company values — Teamwork, Innovation, Leadership, Excellence, Kindness — to reinforce what matters most.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-rose">👏</div>
+            <div class="feat-name">Reaction System</div>
+            <div class="feat-desc">Colleagues can react to kudos with applause and emoji, amplifying recognition and increasing visibility.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-rose">🥇</div>
+            <div class="feat-name">Recognition Leaderboard</div>
+            <div class="feat-desc">A live leaderboard of top kudos givers and receivers, surfacing your most engaged team members.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-rose">⭐</div>
+            <div class="feat-name">Manager Spotlight</div>
+            <div class="feat-desc">Managers can elevate top contributions with a spotlight post that reaches the whole organisation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     5. PAYROLL & COMPLIANCE
+════════════════════════════════════════════════════ -->
+<div>
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-num">05</div>
+        <div class="section-tag">Payroll &amp; Compliance</div>
+        <h2 class="section-title">Pay your people right, every time.</h2>
+        <p class="section-sub">A compliance-first payroll engine with salary benchmarking, equity tools, and a complete audit trail — so you're always ready for tax season and beyond.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-teal">💰</div>
+            <div class="feat-name">Local Payroll Compliance Engine</div>
+            <div class="feat-desc">Country-specific payroll rules baked in — statutory deductions, minimum wage checks, and regulatory updates handled automatically.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-teal">📉</div>
+            <div class="feat-name">Salary Benchmarking</div>
+            <div class="feat-desc">Compare your pay bands against live market data so you can attract and retain talent competitively.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-teal">📊</div>
+            <div class="feat-name">Equity &amp; Profit Share Tools</div>
+            <div class="feat-desc">Model equity grants and profit-share schemes with vesting schedules and real-time dilution impact views.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-teal">🎁</div>
+            <div class="feat-name">Retention Bonus Workflows</div>
+            <div class="feat-desc">Schedule discretionary bonuses with approval gates, trigger conditions, and automatic payroll inclusion.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-teal">🔍</div>
+            <div class="feat-name">Pay Run Audit Trail</div>
+            <div class="feat-desc">Every calculation, change, and approval is logged with a timestamp so you can trace exactly what happened and why.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-teal">🧾</div>
+            <div class="feat-name">Tax &amp; Statutory Reporting</div>
+            <div class="feat-desc">Generate PAYG summaries, PAYE returns, and other statutory reports in one click, ready to file.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     6. AI VOICE AGENTS
+════════════════════════════════════════════════════ -->
+<div class="section-bg">
+  <div class="section-wrap">
+    <div class="section-inner reverse">
+      <div class="section-head">
+        <div class="section-num">06</div>
+        <div class="section-tag">AI Voice Agents</div>
+        <h2 class="section-title">AI that works the HR desk for you.</h2>
+        <p class="section-sub">Six purpose-built AI agents handle onboarding, helpdesk queries, exit interviews, pulse surveys, candidate screening, and manager coaching — 24 hours a day.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-purple">🤖</div>
+            <div class="feat-name">Onboarding Concierge</div>
+            <div class="feat-desc">Guides new hires through day-one paperwork, tool setup, and culture intro via natural voice conversations.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-purple">🎧</div>
+            <div class="feat-name">HR HelpDesk (24/7 Instant Answers)</div>
+            <div class="feat-desc">Answers policy questions, leave balances, and payslip queries instantly — escalating to a human only when truly needed.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-purple">👋</div>
+            <div class="feat-name">Exit Interview Agent</div>
+            <div class="feat-desc">Conducts empathetic, structured exit interviews and delivers a sentiment-analysed report to HR leadership.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-purple">📝</div>
+            <div class="feat-name">Pulse Survey Agent</div>
+            <div class="feat-desc">Runs short, conversational check-ins at regular intervals and aggregates mood trends across teams.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-purple">🔬</div>
+            <div class="feat-name">AI Recruiter Screener</div>
+            <div class="feat-desc">Screens candidates with consistent, bias-aware questions and scores responses against your hiring criteria.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-purple">🧭</div>
+            <div class="feat-name">Manager Coach</div>
+            <div class="feat-desc">On-demand coaching conversations that help managers navigate difficult feedback, conflict, and performance conversations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     7. HIRING & RECRUITMENT
+════════════════════════════════════════════════════ -->
+<div>
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-num">07</div>
+        <div class="section-tag">Hiring &amp; Recruitment</div>
+        <h2 class="section-title">Hire faster, smarter, together.</h2>
+        <p class="section-sub">A full applicant tracking system with AI screening, collaborative interview scheduling, and a seamless handoff to onboarding the moment an offer is accepted.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-indigo">🔍</div>
+            <div class="feat-name">Job Posting Management</div>
+            <div class="feat-desc">Publish roles to your careers page and major job boards simultaneously with one-click multi-post.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-indigo">📌</div>
+            <div class="feat-name">Applicant Tracking (ATS)</div>
+            <div class="feat-desc">A Kanban-style pipeline to move candidates through stages — Applied, Screened, Interviewed, Offered — with full history.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-indigo">🤖</div>
+            <div class="feat-name">AI Candidate Screening</div>
+            <div class="feat-desc">Automatically score and rank applicants against your job requirements so hiring managers focus on the best fits.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-indigo">📅</div>
+            <div class="feat-name">Interview Scheduling</div>
+            <div class="feat-desc">Self-scheduling links sync with interviewers' calendars, eliminating the back-and-forth for every booking.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-indigo">📄</div>
+            <div class="feat-name">Offer Letter Automation</div>
+            <div class="feat-desc">Generate professional, legally consistent offer letters from templates and send them for e-signature in seconds.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-indigo">🚀</div>
+            <div class="feat-name">Onboarding Handoff</div>
+            <div class="feat-desc">Accepted offers auto-create the employee record, trigger onboarding tasks, and notify the new hire — zero manual setup.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     8. ANALYTICS & REPORTING
+════════════════════════════════════════════════════ -->
+<div class="section-bg">
+  <div class="section-wrap">
+    <div class="section-inner reverse">
+      <div class="section-head">
+        <div class="section-num">08</div>
+        <div class="section-tag">Analytics &amp; Reporting</div>
+        <h2 class="section-title">Data-driven HR, finally within reach.</h2>
+        <p class="section-sub">Live dashboards, predictive retention risk, and a drag-and-drop report builder give HR leaders the insight they need to make bold, confident decisions.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-sky">📊</div>
+            <div class="feat-name">Live Workforce Dashboard</div>
+            <div class="feat-desc">A real-time view of headcount, active employees, leave today, open roles, and key HR metrics — all in one glance.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-sky">📉</div>
+            <div class="feat-name">Headcount &amp; Turnover Trends</div>
+            <div class="feat-desc">Track growth, attrition, and voluntary versus involuntary turnover over any time period with interactive charts.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-sky">🌿</div>
+            <div class="feat-name">Leave Utilisation Reports</div>
+            <div class="feat-desc">Understand how leave is being used across teams and flag employees who haven't taken a break in months.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-sky">🎯</div>
+            <div class="feat-name">Goal Completion Rates</div>
+            <div class="feat-desc">Aggregate goal data shows which teams are thriving and which need support — before the end of the quarter.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-sky">🔥</div>
+            <div class="feat-name">Retention Risk Heatmap</div>
+            <div class="feat-desc">AI-powered scoring surfaces flight risk signals early — tenure, engagement, goal progress, and more — so you can act first.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-sky">🛠️</div>
+            <div class="feat-name">Custom Report Builder</div>
+            <div class="feat-desc">Drag and drop any data field into a custom report, schedule delivery to stakeholders, and export to CSV or PDF.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     9. INTEGRATIONS
+════════════════════════════════════════════════════ -->
+<div>
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-num">09</div>
+        <div class="section-tag">Integrations</div>
+        <h2 class="section-title">Connects to the tools you already use.</h2>
+        <p class="section-sub">PeopleOS plugs seamlessly into your existing stack — from accounting and comms to legacy HR systems — with a developer-friendly open API for custom workflows.</p>
+      </div>
+      <div class="section-body">
+        <div class="feat-grid-3">
+          <div class="feat-tile">
+            <div class="feat-icon ic-orange">💼</div>
+            <div class="feat-name">QuickBooks &amp; Xero</div>
+            <div class="feat-desc">Two-way payroll sync keeps your accounting books accurate without manual exports or double-entry.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-orange">💬</div>
+            <div class="feat-name">Slack</div>
+            <div class="feat-desc">Send leave notifications, kudos announcements, and HR alerts directly into Slack channels where your team already lives.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-orange">🌐</div>
+            <div class="feat-name">Google Workspace &amp; Microsoft 365</div>
+            <div class="feat-desc">Sync employee calendars, auto-provision email accounts, and manage directory entries through your SSO provider.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-orange">🔄</div>
+            <div class="feat-name">BambooHR Import</div>
+            <div class="feat-desc">Migrate your existing employee data from BambooHR in minutes with our guided, field-mapped import wizard.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-orange">⚡</div>
+            <div class="feat-name">Zapier &amp; Webhooks</div>
+            <div class="feat-desc">Trigger automations in any app when HR events happen — new hire, leave approved, goal completed, and hundreds more.</div>
+          </div>
+          <div class="feat-tile">
+            <div class="feat-icon ic-orange">🔌</div>
+            <div class="feat-name">Open API &amp; Developer Docs</div>
+            <div class="feat-desc">A fully documented REST API with SDKs, sandbox environment, and dedicated developer support for custom integrations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── CTA BAND ─── -->
+<div class="cta-band">
+  <h2>Everything your HR team needs,<br><span>in one place.</span></h2>
+  <p>Start your 14-day free trial. No credit card required.</p>
+  <a href="/sign-up" class="btn btn-primary btn-xl">Start Free Trial &rarr;</a>
+  <p class="cta-trust">14-day free trial &nbsp;·&nbsp; No credit card required &nbsp;·&nbsp; Cancel anytime</p>
+</div>
+
+
+<!-- ─── FOOTER ─── -->
+<div class="footer-outer">
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="team.html">Team</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="nonprofits.html">Nonprofits</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+    <span class="footer-copy">&copy; 2026 PeopleOS. All rights reserved.</span>
+  </footer>
+</div>
+
+</body>
+</html>

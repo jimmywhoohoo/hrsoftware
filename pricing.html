@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — PeopleOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:       #22c55e;
+      --primary-dark:  #16a34a;
+      --primary-light: #dcfce7;
+      --primary-dim:   rgba(34,197,94,0.1);
+      --bg:            #ffffff;
+      --bg-subtle:     #f8fafc;
+      --bg-muted:      #f1f5f9;
+      --border:        #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary:  #0f172a;
+      --text-secondary:#475569;
+      --text-muted:    #94a3b8;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:     0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg:     0 20px 40px rgba(0,0,0,0.10), 0 8px 16px rgba(0,0,0,0.06);
+      --radius:        12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #fff; letter-spacing: -0.5px;
+    }
+    .logo-name { font-family: 'Manrope', sans-serif; font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.4px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+    .nav-links a.active { font-weight: 600; color: var(--primary-dark); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+
+    /* ─── BUTTONS ─── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.18s; white-space: nowrap; }
+    .btn-outline { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(34,197,94,0.35); }
+    .btn-lg { padding: 13px 28px; font-size: 15px; border-radius: 10px; }
+    .btn-xl { padding: 15px 34px; font-size: 16px; border-radius: 11px; font-weight: 700; }
+    .btn-full { width: 100%; }
+
+    /* ─── SECTION WRAP ─── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 48px; }
+    .section-wrap-wide { max-width: 1320px; margin: 0 auto; padding: 80px 48px; }
+    .section-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 12px; }
+    .section-title { font-family: 'Manrope', sans-serif; font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 12px; }
+    .section-sub { font-size: 16px; color: var(--text-secondary); line-height: 1.7; max-width: 520px; margin-bottom: 40px; }
+    .section-header { margin-bottom: 48px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin-left: auto; margin-right: auto; }
+    .section-bg { background: var(--bg-subtle); }
+
+    /* ─── DIVIDER ─── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ─── HERO PRICING HEADER ─── */
+    .pricing-hero {
+      background: linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 48px 56px;
+      text-align: center;
+    }
+    .pricing-hero .section-tag { margin-bottom: 14px; }
+    .pricing-hero .section-title { font-size: clamp(34px, 4.5vw, 52px); margin-bottom: 16px; }
+    .pricing-hero .section-sub { max-width: 580px; margin: 0 auto 36px; font-size: 17px; }
+
+    /* Trust badges */
+    .trust-badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    }
+    .trust-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #fff; border: 1px solid var(--border);
+      padding: 7px 16px; border-radius: 100px;
+      font-size: 13px; font-weight: 500; color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+    .trust-badge-icon {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--primary-dim);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-badge-icon svg { width: 10px; height: 10px; stroke: var(--primary-dark); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ─── HR PRICING GRID (4 columns) ─── */
+    .pricing-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .price-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      background: #fff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s;
+    }
+    .price-card:hover { box-shadow: var(--shadow-md); }
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.08), var(--shadow-md);
+    }
+    .price-card.featured:hover { box-shadow: 0 0 0 4px rgba(34,197,94,0.12), var(--shadow-lg); }
+    .featured-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 100px;
+      white-space: nowrap; letter-spacing: 0.04em;
+    }
+    .price-plan { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 8px; }
+    .price-amount { display: flex; align-items: flex-end; gap: 2px; margin-bottom: 4px; line-height: 1; }
+    .price-dollar { font-family: 'Manrope', sans-serif; font-size: 44px; font-weight: 800; color: var(--text-primary); line-height: 1; letter-spacing: -0.03em; }
+    .price-dollar.custom-label { font-size: 36px; color: var(--primary-dark); }
+    .price-per { font-size: 13px; color: var(--text-muted); padding-bottom: 4px; align-self: flex-end; }
+    .price-tagline { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 4px; margin-top: 2px; }
+    .price-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
+    .price-trial { font-size: 12px; color: var(--primary-dark); font-weight: 600; margin-top: 4px; margin-bottom: 20px; }
+    .price-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .price-features { list-style: none; flex: 1; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .price-features li { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.45; }
+    .pf-check {
+      width: 17px; height: 17px; border-radius: 50%;
+      background: var(--primary-dim);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .pf-check svg { width: 9px; height: 9px; stroke: var(--primary-dark); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .pf-inherit { color: var(--text-muted); font-style: italic; font-size: 13px; }
+    .price-cta { margin-top: auto; }
+
+    /* ─── VOICE PRICING GRID (3 columns) ─── */
+    .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    /* ─── COMPARISON TABLE ─── */
+    .comparison-wrapper {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 0;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-left: 24px;
+    }
+    /* Header row */
+    .comparison-table thead tr th {
+      padding-top: 20px;
+      padding-bottom: 20px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border);
+    }
+    .comparison-table thead tr th:first-child { color: var(--text-primary); }
+    /* PeopleOS highlighted column header */
+    .col-peopleos {
+      background: var(--primary-dim) !important;
+      border-top: 3px solid var(--primary) !important;
+      color: var(--primary-dark) !important;
+    }
+    .col-peopleos .col-logo {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .col-logo-mark {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; color: #fff; letter-spacing: -0.3px;
+    }
+    /* Body rows */
+    .comparison-table tbody tr td {
+      padding: 13px 12px;
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    .comparison-table tbody tr:last-child td { border-bottom: none; }
+    .comparison-table tbody tr:nth-child(even) td { background: var(--bg-subtle); }
+    .comparison-table tbody tr:nth-child(odd) td { background: var(--bg); }
+    /* PeopleOS column body cells */
+    .comparison-table tbody td.col-peopleos-cell {
+      background: rgba(34,197,94,0.04) !important;
+      font-weight: 600;
+      color: var(--primary-dark) !important;
+    }
+    /* Cell content types */
+    .cell-yes { color: #16a34a; font-weight: 700; font-size: 15px; }
+    .cell-no  { color: #dc2626; font-weight: 700; font-size: 15px; }
+    .cell-limited { color: #d97706; font-weight: 500; font-size: 13px; }
+    .table-footnote {
+      font-size: 12px; color: var(--text-muted); margin-top: 14px;
+      padding: 0 4px;
+      font-style: italic;
+    }
+
+    /* ─── FAQ ACCORDION ─── */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin: 0 auto; }
+    details.faq-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    details.faq-item[open] { border-color: var(--primary); }
+    details.faq-item summary {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px;
+      font-size: 15px; font-weight: 600; color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      gap: 16px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    .faq-chevron {
+      width: 20px; height: 20px; flex-shrink: 0;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .faq-chevron svg { width: 10px; height: 10px; stroke: var(--text-muted); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+    details.faq-item[open] .faq-chevron { background: var(--primary-dim); border-color: var(--primary); }
+    details.faq-item[open] .faq-chevron svg { stroke: var(--primary-dark); transform: rotate(180deg); }
+    .faq-body { padding: 0 24px 20px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.7; }
+    .faq-body a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+    .faq-body a:hover { text-decoration: underline; }
+
+    /* ─── CTA BAND ─── */
+    .cta-band {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 80px 48px; text-align: center;
+    }
+    .cta-band h2 { font-family: 'Manrope', sans-serif; font-size: clamp(30px, 4vw, 48px); font-weight: 800; color: #fff; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .cta-band h2 span { color: var(--primary); }
+    .cta-band p { font-size: 16px; color: #94a3b8; margin-bottom: 36px; }
+    .cta-trust { font-size: 13px; color: #64748b; margin-top: 20px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 48px;
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text-secondary); }
+    .footer-copy { font-size: 13px; color: var(--text-muted); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .pricing-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .comparison-wrapper { overflow-x: auto; }
+      .comparison-table { min-width: 820px; }
+    }
+    @media (max-width: 900px) {
+      .voice-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .pricing-hero { padding: 56px 20px 40px; }
+      .section-wrap, .section-wrap-wide { padding: 56px 20px; }
+      .pricing-grid-4 { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .cta-band { padding: 60px 20px; }
+      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .trust-badges { gap: 8px; }
+      .trust-badge { font-size: 12px; padding: 6px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-mark">HR</div>
+    <span class="logo-name">PeopleOS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="testimonials.html">Testimonials</a></li>
+    <li><a href="nonprofits.html">Nonprofits</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="signin.html" class="btn btn-outline">Sign In</a>
+    <a href="/sign-up" class="btn btn-primary">Start Free Trial</a>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 0: PRICING HERO                  -->
+<!-- ══════════════════════════════════════════ -->
+<div class="pricing-hero">
+  <div class="section-tag">Pricing</div>
+  <h1 class="section-title">Simple, transparent pricing</h1>
+  <p class="section-sub">No hidden fees. No per-feature upsells. Scale as your team grows.</p>
+  <div class="trust-badges">
+    <span class="trust-badge">
+      <span class="trust-badge-icon">
+        <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+      </span>
+      14-day free trial
+    </span>
+    <span class="trust-badge">
+      <span class="trust-badge-icon">
+        <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+      </span>
+      No credit card required
+    </span>
+    <span class="trust-badge">
+      <span class="trust-badge-icon">
+        <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+      </span>
+      Cancel anytime
+    </span>
+    <span class="trust-badge">
+      <span class="trust-badge-icon">
+        <svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg>
+      </span>
+      SOC 2 compliant
+    </span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 1: HR PLATFORM PRICING (4 cards) -->
+<!-- ══════════════════════════════════════════ -->
+<div class="section-wrap">
+
+  <!-- Grid -->
+  <div class="pricing-grid-4">
+
+    <!-- Card 1: Core -->
+    <div class="price-card">
+      <div class="price-plan">Core</div>
+      <div class="price-amount">
+        <span class="price-dollar">$20</span>
+        <span class="price-per">/emp/mo</span>
+      </div>
+      <div class="price-trial">14-day free trial included</div>
+      <a href="/sign-up" class="btn btn-outline btn-full price-cta" style="margin-bottom:0;">Start Free Trial</a>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Employee data management</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Leave &amp; benefits tracking</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Hiring &amp; onboarding</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Basic reporting</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Time tracking</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Email support</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Card 2: Pro (featured) -->
+    <div class="price-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="price-plan">Pro</div>
+      <div class="price-amount">
+        <span class="price-dollar">$25</span>
+        <span class="price-per">/emp/mo</span>
+      </div>
+      <div class="price-trial">14-day free trial included</div>
+      <a href="/sign-up" class="btn btn-primary btn-full price-cta" style="margin-bottom:0;">Start Free Trial</a>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span class="pf-inherit">Everything in Core</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Performance management</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Employee recognition wall</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Community &amp; announcements</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>AI turnover risk prediction</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Career growth roadmaps</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Wellbeing &amp; retention tools</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Advanced analytics</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Card 3: Elite -->
+    <div class="price-card">
+      <div class="price-plan">Elite</div>
+      <div class="price-amount">
+        <span class="price-dollar">$35</span>
+        <span class="price-per">/emp/mo</span>
+      </div>
+      <div class="price-trial">14-day free trial included</div>
+      <a href="/sign-up" class="btn btn-outline btn-full price-cta" style="margin-bottom:0;">Start Free Trial</a>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span class="pf-inherit">Everything in Pro</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Local payroll compliance</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Smart workforce analytics</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Equity &amp; profit share tools</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Salary benchmarking</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Retention bonus workflows</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Dedicated success manager</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>SLA-backed support</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Card 4: Custom -->
+    <div class="price-card">
+      <div class="price-plan">Enterprise</div>
+      <div class="price-amount">
+        <span class="price-dollar custom-label">Custom</span>
+      </div>
+      <p class="price-tagline">Built for enterprise-scale teams</p>
+      <p class="price-sub">Talk to our team</p>
+      <a href="mailto:demo@peopleos.com" class="btn btn-primary btn-full price-cta" style="margin-bottom:0;">Book a Demo</a>
+      <hr class="price-divider">
+      <ul class="price-features">
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span class="pf-inherit">Everything in Elite</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Unlimited employees</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Custom integrations &amp; API</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Dedicated onboarding concierge</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>White-label options</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Custom SLA &amp; uptime guarantee</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>On-premise deployment</span>
+        </li>
+        <li>
+          <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+          <span>Priority 24/7 support</span>
+        </li>
+      </ul>
+    </div>
+
+  </div><!-- /pricing-grid-4 -->
+</div><!-- /section-wrap -->
+
+<hr class="divider">
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 2: VOICE AI PRICING              -->
+<!-- ══════════════════════════════════════════ -->
+<div class="section-bg">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="section-tag">Voice AI Add-on</div>
+      <h2 class="section-title">Intelligent voice agents for HR</h2>
+      <p class="section-sub">Add AI-powered voice agents to automate employee queries, onboarding calls, and HR workflows — available as a standalone add-on or bundled with any plan.</p>
+    </div>
+
+    <div class="voice-grid">
+
+      <!-- Voice Starter -->
+      <div class="price-card">
+        <div class="price-plan">Starter</div>
+        <div class="price-amount">
+          <span class="price-dollar">$49</span>
+          <span class="price-per">/mo</span>
+        </div>
+        <div class="price-trial">Includes 500 minutes/mo</div>
+        <a href="/sign-up" class="btn btn-outline btn-full" style="margin-bottom:0;">Get Started</a>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>1 voice agent</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>500 minutes / month</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>HR FAQ automation</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Leave request handling</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>English language support</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Call transcripts &amp; summaries</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Voice Pro (featured) -->
+      <div class="price-card featured">
+        <div class="featured-badge">Best Value</div>
+        <div class="price-plan">Pro</div>
+        <div class="price-amount">
+          <span class="price-dollar">$129</span>
+          <span class="price-per">/mo</span>
+        </div>
+        <div class="price-trial">Includes 2,000 minutes/mo</div>
+        <a href="/sign-up" class="btn btn-primary btn-full" style="margin-bottom:0;">Get Started</a>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span class="pf-inherit">Everything in Starter</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Up to 5 voice agents</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>2,000 minutes / month</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Onboarding call automation</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Multi-language support</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Custom voice &amp; persona</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>HRIS deep integration</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Analytics dashboard</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Voice Enterprise -->
+      <div class="price-card">
+        <div class="price-plan">Enterprise</div>
+        <div class="price-amount">
+          <span class="price-dollar custom-label">Custom</span>
+        </div>
+        <p class="price-tagline">Unlimited capacity, white-glove setup</p>
+        <p class="price-sub">Talk to our team</p>
+        <a href="mailto:demo@peopleos.com" class="btn btn-primary btn-full" style="margin-bottom:0;">Book a Demo</a>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span class="pf-inherit">Everything in Pro</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Unlimited agents &amp; minutes</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Custom AI model fine-tuning</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>On-premise / private cloud</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Dedicated ML engineer</span>
+          </li>
+          <li>
+            <span class="pf-check"><svg viewBox="0 0 10 10"><polyline points="1.5 5 4 7.5 8.5 2.5"/></svg></span>
+            <span>Enterprise SLA &amp; support</span>
+          </li>
+        </ul>
+      </div>
+
+    </div><!-- /voice-grid -->
+  </div><!-- /section-wrap -->
+</div><!-- /section-bg -->
+
+<hr class="divider">
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 3: COMPETITOR COMPARISON TABLE   -->
+<!-- ══════════════════════════════════════════ -->
+<div class="section-wrap-wide">
+  <div class="section-header center">
+    <div class="section-tag">Why PeopleOS</div>
+    <h2 class="section-title">More powerful. A fraction of the cost.</h2>
+    <p class="section-sub">See how PeopleOS stacks up against the platforms your team is already evaluating.</p>
+  </div>
+
+  <div class="comparison-wrapper">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th style="width:18%; padding-left:24px;">Feature</th>
+          <th class="col-peopleos" style="width:11%;">
+            <div class="col-logo">
+              <div class="col-logo-mark">HR</div>
+              PeopleOS
+            </div>
+          </th>
+          <th style="width:10%;">Monday.com</th>
+          <th style="width:10%;">Datacom<br>Payroll</th>
+          <th style="width:10%;">BambooHR</th>
+          <th style="width:10%;">ADP</th>
+          <th style="width:10%;">Rippling</th>
+          <th style="width:10%;">Gusto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Starting price/user</td>
+          <td class="col-peopleos-cell">$20/mo</td>
+          <td>$12/seat*</td>
+          <td>Custom</td>
+          <td>$6/mo*</td>
+          <td>Custom</td>
+          <td>$8/mo*</td>
+          <td>$6/mo*</td>
+        </tr>
+        <tr>
+          <td>HR + Payroll bundled</td>
+          <td class="col-peopleos-cell"><span class="cell-yes">✓</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>AI Voice Agents</td>
+          <td class="col-peopleos-cell"><span class="cell-yes">✓</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+        </tr>
+        <tr>
+          <td>Leave management</td>
+          <td class="col-peopleos-cell"><span class="cell-yes">✓</span></td>
+          <td><span class="cell-limited">Limited</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-limited">Limited</span></td>
+        </tr>
+        <tr>
+          <td>Goal &amp; OKR tracking</td>
+          <td class="col-peopleos-cell"><span class="cell-yes">✓</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-no">✗</span></td>
+        </tr>
+        <tr>
+          <td>Recognition Wall</td>
+          <td class="col-peopleos-cell"><span class="cell-yes">✓</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+        </tr>
+        <tr>
+          <td>Time tracking</td>
+          <td class="col-peopleos-cell"><span class="cell-yes">✓</span></td>
+          <td><span class="cell-limited">Add-on</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-limited">Add-on</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-yes">✓</span></td>
+        </tr>
+        <tr>
+          <td>Free trial</td>
+          <td class="col-peopleos-cell"><span class="cell-yes">✓</span> 14 days</td>
+          <td><span class="cell-yes">✓</span> 14 days</td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-yes">✓</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+        </tr>
+        <tr>
+          <td>Setup fee</td>
+          <td class="col-peopleos-cell" style="color:var(--primary-dark);font-weight:600;">None</td>
+          <td>None</td>
+          <td><span class="cell-limited">Often</span></td>
+          <td>None</td>
+          <td><span class="cell-limited">Often</span></td>
+          <td>None</td>
+          <td>None</td>
+        </tr>
+        <tr>
+          <td>Contract required</td>
+          <td class="col-peopleos-cell" style="color:var(--primary-dark);font-weight:600;">No</td>
+          <td>No</td>
+          <td><span class="cell-limited">Yes</span></td>
+          <td>No</td>
+          <td><span class="cell-limited">Yes</span></td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Nonprofit discount</td>
+          <td class="col-peopleos-cell"><span class="cell-yes">✓</span> 50% off</td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+          <td><span class="cell-no">✗</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-footnote">* Prices sourced from public websites as of 2026 and may vary. Competitor features based on publicly available information.</p>
+
+</div><!-- /section-wrap-wide -->
+
+<hr class="divider">
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION 4: FAQ                           -->
+<!-- ══════════════════════════════════════════ -->
+<div class="section-bg">
+  <div class="section-wrap">
+    <div class="section-header center">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="section-sub">Everything you need to know before getting started. Can't find what you're looking for? <a href="mailto:hello@peopleos.com" style="color:var(--primary-dark);font-weight:600;text-decoration:none;">Email us.</a></p>
+    </div>
+
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary>
+          Can I switch plans at any time?
+          <span class="faq-chevron">
+            <svg viewBox="0 0 10 10"><polyline points="2 3.5 5 6.5 8 3.5"/></svg>
+          </span>
+        </summary>
+        <div class="faq-body">
+          Yes — upgrade or downgrade any time from your account settings. Changes take effect at the next billing cycle, so you'll always pay the right amount for your current tier.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          Is there a setup fee?
+          <span class="faq-chevron">
+            <svg viewBox="0 0 10 10"><polyline points="2 3.5 5 6.5 8 3.5"/></svg>
+          </span>
+        </summary>
+        <div class="faq-body">
+          Never. PeopleOS has no setup fees, no onboarding fees, and no hidden charges. What you see on this page is exactly what you pay.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          What happens after the free trial?
+          <span class="faq-chevron">
+            <svg viewBox="0 0 10 10"><polyline points="2 3.5 5 6.5 8 3.5"/></svg>
+          </span>
+        </summary>
+        <div class="faq-body">
+          Your account stays active and you choose a plan that fits your team. We'll send you reminders before the trial ends — no automatic charges, ever. No credit card is required to start your trial.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          Do you offer discounts for nonprofits?
+          <span class="faq-chevron">
+            <svg viewBox="0 0 10 10"><polyline points="2 3.5 5 6.5 8 3.5"/></svg>
+          </span>
+        </summary>
+        <div class="faq-body">
+          Yes! Verified nonprofits receive 50% off forever — not just for the first year. Apply on our <a href="nonprofits.html">Nonprofits page</a> and our team will verify your status within one business day.
+        </div>
+      </details>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<!-- DARK CTA BAND                            -->
+<!-- ══════════════════════════════════════════ -->
+<div class="cta-band">
+  <h2>Ready to replace <span>4 tools</span> with one?</h2>
+  <p>Join teams already saving thousands per year on HR software.</p>
+  <a href="/sign-up" class="btn btn-primary btn-xl">Start Free Trial &rarr;</a>
+  <p class="cta-trust">14-day free trial · No credit card required · Cancel anytime</p>
+</div>
+
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-copy">© 2026 PeopleOS</span>
+  <div class="footer-links">
+    <a href="features.html">Features</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="team.html">Team</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="nonprofits.html">Nonprofits</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+</footer>
+
+</body>
+</html>
